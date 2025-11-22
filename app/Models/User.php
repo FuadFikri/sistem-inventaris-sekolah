@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -21,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'unit_kerja',
     ];
 
     /**
@@ -44,5 +47,45 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the activity logs for the user.
+     */
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
+    /**
+     * Get the asset mutations for the user.
+     */
+    public function assetMutations(): HasMany
+    {
+        return $this->hasMany(AssetMutation::class);
+    }
+
+    /**
+     * Get the consumable transactions for the user.
+     */
+    public function consumableTransactions(): HasMany
+    {
+        return $this->hasMany(ConsumableTransaction::class);
+    }
+
+    /**
+     * Get the asset loans for the user.
+     */
+    public function assetLoans(): HasMany
+    {
+        return $this->hasMany(AssetLoan::class);
+    }
+
+    /**
+     * Get the consumable requests for the user.
+     */
+    public function consumableRequests(): HasMany
+    {
+        return $this->hasMany(ConsumableRequest::class);
     }
 }
